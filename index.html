@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday - card</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .bento-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .star-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .star-grid {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+
+        .modal-enter {
+            animation: modalFadeIn 0.3s ease-out forwards;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .dimmed {
+            filter: grayscale(1);
+            opacity: 0.4;
+        }
+
+        /* Style untuk gambar yang gagal dimuat */
+        .img-fallback {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f1f5f9;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10 text-slate-800">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+                Happy Birthday! <span class="text-rose-500">✨</span>
+            </h1>
+            <p class="text-slate-500 mt-2">Buka setiap bintang untuk kejutan kecil.</p>
+        </header>
+
+        <!-- Main Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            
+            <!-- Bento 1: Profil Ultah -->
+            <div class="md:col-span-1 bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm bento-card flex flex-col items-center text-center">
+                <div class="w-24 h-24 rounded-full overflow-hidden ring-4 ring-rose-50 mb-4 bg-slate-100 flex items-center justify-center">
+                    <!-- GANTI LINK SRC DI BAWAH DENGAN LINK DIRECT GOOGLE DRIVE -->
+                    <img id="img-birthday" src="https://i.postimg.cc/WpBvTRyL/SAVE_20251010_152929.jpg" 
+                         onerror="this.style.display='none'; document.getElementById('alt-birthday').classList.remove('hidden')"
+                         alt="Birthday Person" class="w-full h-full object-cover">
+                    <div id="alt-birthday" class="hidden"><i data-lucide="user" class="w-10 h-10 text-slate-300"></i></div>
+                </div>
+                <h2 class="text-xl font-bold">Siti Maria Ulfa</h2>
+                <p class="text-rose-500 text-sm font-semibold mb-2">My Wife</p>
+                <p class="text-slate-500 text-sm leading-relaxed">
+                    Istriku Tercinta yang hari ini bertambah usia. Semoga tahun ini penuh tawa!
+                </p>
+            </div>
+
+            <!-- Bento 2: Profil Pemberi Selamat -->
+            <div class="md:col-span-1 bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm bento-card flex flex-col items-center text-center">
+                <div class="w-24 h-24 rounded-full overflow-hidden ring-4 ring-blue-50 mb-4 bg-slate-100 flex items-center justify-center">
+                    <!-- GANTI LINK SRC DI BAWAH DENGAN LINK DIRECT GOOGLE DRIVE -->
+                    <img id="img-sender" src="https://i.postimg.cc/Dy1KzjVh/1758327107408_jpg.png" 
+                         onerror="this.style.display='none'; document.getElementById('alt-sender').classList.remove('hidden')"
+                         alt="Sender" class="w-full h-full object-cover">
+                    <div id="alt-sender" class="hidden"><i data-lucide="user" class="w-10 h-10 text-slate-300"></i></div>
+                </div>
+                <h2 class="text-xl font-bold">Mas Pip</h2>
+                <p class="text-blue-500 text-sm font-semibold mb-2">Suami Tercinta</p>
+                <p class="text-slate-500 text-sm italic">
+                    "Selamat ulang tahun! Teruslah bersinar seperti bintang-bintang di bawah ini."
+                </p>
+            </div>
+
+            <!-- Bento Mini Info -->
+            <div class="md:col-span-1 grid grid-cols-1 gap-6">
+                <div class="bg-amber-100 rounded-[2rem] p-6 flex items-center justify-between">
+                    <div>
+                        <p class="text-amber-800 font-bold text-2xl">23</p>
+                        <p class="text-amber-600 text-xs uppercase font-bold tracking-widest">Tahun Usia</p>
+                    </div>
+                    <i data-lucide="cake" class="text-amber-500 w-10 h-10"></i>
+                </div>
+                <div class="bg-indigo-600 rounded-[2rem] p-6 text-white flex items-center justify-between">
+                    <div>
+                        <p id="counter" class="font-bold text-2xl">0</p>
+                        <p class="opacity-80 text-xs uppercase font-bold tracking-widest">Pesan Terbuka</p>
+                    </div>
+                    <i data-lucide="mail" class="w-10 h-10 opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bento 3: Star Grid (23 Wishes) -->
+        <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm mb-10">
+            <div class="flex items-center gap-2 mb-8">
+                <i data-lucide="stars" class="text-amber-400"></i>
+                <h3 class="font-bold text-lg">23 Harapan Untukmu</h3>
+            </div>
+            
+            <div id="wish-grid" class="star-grid">
+                <!-- Stars will be generated by JS -->
+            </div>
+        </div>
+
+        <footer class="text-center text-slate-400 text-sm pb-10">
+            Dibuat dengan ❤️ oleh Suami &bull; 2026
+        </footer>
+    </div>
+
+    <!-- Modal Pop Up -->
+    <div id="modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] max-w-sm w-full p-8 shadow-2xl modal-enter relative text-center">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 transition-colors">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="w-16 h-16 bg-amber-50 text-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <i data-lucide="star" fill="currentColor"></i>
+            </div>
+            <h4 id="modal-title" class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Harapan #1</h4>
+            <p id="modal-content" class="text-xl text-slate-800 font-medium leading-relaxed italic">
+                Isi pesan akan muncul di sini...
+            </p>
+            <button onclick="closeModal()" class="mt-8 w-full bg-slate-900 text-white py-4 rounded-2xl font-bold hover:bg-slate-800 transition-colors">
+                Tutup
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Data ucapan (Bisa kamu edit di sini)
+        const wishes = [
+            "Semoga sehat selalu dan panjang umur ya cintaku!",
+            "Semoga scripsinya cepet selesai sayangku.",
+            "Semoga selalu bahagia bareng suaminya samean ini.",
+            "Tetap jadi orang yang baik dan ceria.",
+            "Semoga semua impiannya tercapai tahun ini.",
+            "Jangan pernah lelah untuk selalu bahagia dan sayang suami.",
+            "Semoga lelah letihnya proses kita terbayar bahagia!",
+            "Semoga selalu sehat sampai kita tua",
+            "Makin dewasa dan bijaksana dalam setiap langkah kita.",
+            "Terima kasih selalu bisa jadi rumah buatku.",
+            "Semoga rezekinya selalu lancar.",
+            "jangan sering makan pedes terutama seblak hehehe!",
+            "Semoga dikelilingi oleh orang-orang tulus.",
+            "Makin produktif dan kreatif!",
+            "Jangan lupa untuk selalu bersyukur.",
+            "Jangan lupa senyum dan buat kopi heheheh.",
+            "Semangat terus, dan jangan lelah untuk jadi rumah!",
+            "Tahun ini harus lebih baik dari tahun lalu.",
+            "Selamat menempuh usia baru yang penuh warna.",
+            "Semoga setiap doa dikabulkan tepat waktu.",
+            "Maaf kalau belum mencukupi semuanya!",
+            "semoga suatu saat mas bisa selalu bahagiain samean.",
+            "sekali lagi maaf yaa, dan makasih selalu kuat dan nguatin mas!"
+        ];
+
+        const openedWishes = new Set();
+
+        function initStars() {
+            const grid = document.getElementById('wish-grid');
+            for (let i = 0; i < 23; i++) {
+                const button = document.createElement('button');
+                button.className = 'aspect-square bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-center text-amber-400 hover:bg-amber-50 transition-all active:scale-95 group relative';
+                button.innerHTML = `
+                    <i data-lucide="star" class="w-6 h-6 md:w-8 md:h-8 group-hover:fill-current"></i>
+                    <span class="absolute bottom-1 text-[8px] md:text-[10px] font-bold text-slate-300">${i + 1}</span>
+                `;
+                button.onclick = () => openWish(i, button);
+                grid.appendChild(button);
+            }
+            lucide.createIcons();
+        }
+
+        function openWish(index, element) {
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modal-title');
+            const content = document.getElementById('modal-content');
+
+            title.innerText = `Harapan #${index + 1}`;
+            content.innerText = wishes[index];
+            
+            modal.classList.remove('hidden');
+
+            element.classList.add('dimmed');
+            openedWishes.add(index);
+            
+            document.getElementById('counter').innerText = openedWishes.size;
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        window.onload = initStars;
+    </script>
+</body>
+</html>
+
